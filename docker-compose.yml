@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql
+    container_name: my-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: db
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app_password
+
+  nginx:
+    image: nginx
+    container_name: my-compose-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - mysql
